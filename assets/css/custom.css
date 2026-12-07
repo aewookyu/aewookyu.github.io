@@ -1081,67 +1081,61 @@ body,
 }
 
 /* =========================================
-   MOBILE HEADER REFINEMENTS
+   MOBILE HEADER AND NAVIGATION
    ========================================= */
 
 @media screen and (max-width: 600px) {
 
-  /* Shorter banner */
+  /* Reduce the banner height */
   .header-background {
-    min-height: 280px;
-    padding: 35px 16px;
+    min-height: 0 !important;
+    height: 230px !important;
+    padding: 20px 12px !important;
+    box-sizing: border-box;
   }
 
-  .header-inner {
-    padding: 15px 10px;
+  /* Reduce the site title */
+  .site-title a {
+    font-size: 2.2rem !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.1 !important;
   }
 
-  /* Smaller site title */
-  .site-title {
-    font-size: clamp(30px, 8vw, 38px);
-    line-height: 1.15;
-    letter-spacing: 0.08em;
-  }
-
+  /* Reduce the tagline */
   .site-tagline {
-    font-size: 14px;
-    line-height: 1.5;
-    max-width: 340px;
-    margin-left: auto;
-    margin-right: auto;
+    font-size: 0.78rem !important;
+    line-height: 1.5 !important;
+    margin-top: 0.7rem !important;
+    padding: 0 15px;
   }
 
-  /* Compact navigation */
-  .site-nav {
-    padding: 0;
-  }
-
+  /* Make navigation more compact */
   .site-nav-inner {
-    padding: 14px 12px;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: nowrap;
+    min-height: 42px !important;
+    gap: 0.7rem !important;
+    padding: 4px 8px !important;
   }
 
   .site-nav a {
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.06em !important;
+    padding: 0.4rem 0.1rem !important;
   }
 
   .nav-divider {
-    font-size: 12px;
+    font-size: 0.85rem !important;
   }
 
-  /* Smaller theme selector */
+  /* Compact theme selector */
   .theme-selector {
-    font-size: 13px;
-    padding: 5px 8px;
+    top: 8px !important;
+    right: 8px !important;
+    font-size: 0.75rem !important;
   }
 
-  /* Slightly smaller page headings */
-  .page-heading,
-  .home-page h1 {
-    font-size: 34px;
+  .theme-selector select {
+    padding: 3px 6px !important;
+    font-size: 0.75rem !important;
   }
 
 }
