@@ -1,16 +1,14 @@
 ---
-layout: page
+layout: project
 permalink: /TDHIDIL/
+title: "The Duke House's Ideal Daughter-in-law"
+chinese_title: "Gōng Fǔ Jiā Xí (公府佳媳)"
+author: "Jiāngnán Méi è (江南梅萼)"
+cover: "/assets/images/gongfujiaxi.jpg"
+status: "Completed"
+status_class: "completed"
+chapter_collection: "TDHIDIL"
 ---
-<div class="novel-title">
-  <h1>The Duke House's Ideal Daughter-in-law</h1>
-  <p class="chinese-title">Gōng Fǔ Jiā Xí (公府佳媳)</p>
-  <p class="novel-author"><em>Jiāngnán Méi è (江南梅萼)</em></p>
-</div>
-
-<img src="{{ '/assets/images/gongfujiaxi.jpg' | relative_url }}" class="novel-cover">
-
-## Synopsis
 
 The legitimate eldest grandson of the Grand Duke of Jing, Zhao Huanxi, was born into a prestigious family with beauty as lovely as flowers. However, being confined to the inner courtyard, he did not seek advancement, having nothing to his credit except for his good looks.
 
@@ -29,18 +27,3 @@ The mother-in-law treated her like her own daughter, ensuring that she lacked no
 As for the biased father-in-law who favored concubines over his wife and mistreated her, well, my apologies, but he was promptly kicked out by the grandfather, sent flying a hundred thousand miles away.
 
 Others might have thought that Xu Nian'an had stumbled into good luck by marrying so well, but only her mother-in-law, Yin Furen, knew the truth: "Try replacing her with someone else; see if you can achieve the same."
-
----
-
-## Table of Contents
-
-<ul>
-{% assign chapters = site.TDHIDIL | sort: "order" %}
-{% for chapter in chapters %}
-  <li>
-    <a href="{{ chapter.url | relative_url }}">
-      {{ chapter.title }}
-    </a>
-  </li>
-{% endfor %}
-</ul>
