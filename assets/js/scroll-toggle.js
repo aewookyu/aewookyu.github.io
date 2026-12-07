@@ -1,16 +1,17 @@
-const scrollBtn = document.getElementById("scroll-toggle");
-const chapter = document.querySelector(".chapter-content");
 
-if (scrollBtn && chapter) {
+document.addEventListener("DOMContentLoaded", function () {
+  const scrollBtn = document.getElementById("scroll-toggle");
+  const chapter = document.querySelector(".chapter-content");
+
+  if (!scrollBtn || !chapter) return;
 
   function updateButton() {
     const scrollPosition = window.scrollY;
     const windowHeight = window.innerHeight;
 
     const chapterBottom =
-      chapter.offsetTop + chapter.offsetHeight;
+      chapter.getBoundingClientRect().bottom + window.scrollY;
 
-    // Hide when near top
     if (scrollPosition < 150) {
       scrollBtn.style.opacity = "0";
       scrollBtn.style.pointerEvents = "none";
@@ -19,27 +20,37 @@ if (scrollBtn && chapter) {
       scrollBtn.style.pointerEvents = "auto";
     }
 
-    // Change arrow direction
-    if (scrollPosition + windowHeight > chapterBottom - 100) {
+    if (scrollPosition + windowHeight >= chapterBottom - 100) {
       scrollBtn.textContent = "↑";
       scrollBtn.dataset.direction = "up";
+      scrollBtn.setAttribute("aria-label", "Scroll to top");
     } else {
       scrollBtn.textContent = "↓";
       scrollBtn.dataset.direction = "down";
+      scrollBtn.setAttribute("aria-label", "Scroll to chapter bottom");
     }
   }
 
-  scrollBtn.addEventListener("click", () => {
+  scrollBtn.addEventListener("click", function () {
     if (scrollBtn.dataset.direction === "up") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
       window.scrollTo({
-        top: chapter.offsetTop + chapter.offsetHeight,
+        top: 0,
+        behavior: "smooth"
+      });
+    } else {
+      const chapterBottom =
+        chapter.getBoundingClientRect().bottom + window.scrollY;
+
+      window.scrollTo({
+        top: chapterBottom,
         behavior: "smooth"
       });
     }
   });
 
-  window.addEventListener("scroll", updateButton);
+  window.addEventListener("scroll", updateButton, { passive: true });
+  window.addEventListener("resize", updateButton);
   window.addEventListener("load", updateButton);
-}
+
+  updateButton();
+});
