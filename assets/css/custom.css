@@ -1079,3 +1079,69 @@ body,
     animation-iteration-count: 1 !important;
   }
 }
+
+/* =========================================
+   MOBILE HEADER REFINEMENTS
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+
+  /* Shorter banner */
+  .header-background {
+    min-height: 280px;
+    padding: 35px 16px;
+  }
+
+  .header-inner {
+    padding: 15px 10px;
+  }
+
+  /* Smaller site title */
+  .site-title {
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+  }
+
+  .site-tagline {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Compact navigation */
+  .site-nav {
+    padding: 0;
+  }
+
+  .site-nav-inner {
+    padding: 14px 12px;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  .site-nav a {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-divider {
+    font-size: 12px;
+  }
+
+  /* Smaller theme selector */
+  .theme-selector {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  /* Slightly smaller page headings */
+  .page-heading,
+  .home-page h1 {
+    font-size: 34px;
+  }
+
+}
