@@ -1,13 +1,27 @@
-const themeSelect = document.getElementById("theme-select");
-const savedTheme = localStorage.getItem("theme") || "light";
+document.addEventListener("DOMContentLoaded", function () {
+  const themeSelect = document.getElementById("theme-select");
+  const validThemes = ["light", "dark", "sepia", "softnight", "paper"];
 
-// Apply saved theme
-document.documentElement.setAttribute("data-theme", savedTheme);
-themeSelect.value = savedTheme;
+  let savedTheme = localStorage.getItem("theme") || "light";
 
-// When user changes theme
-themeSelect.addEventListener("change", function () {
-  const selectedTheme = this.value;
-  document.documentElement.setAttribute("data-theme", selectedTheme);
-  localStorage.setItem("theme", selectedTheme);
+  if (!validThemes.includes(savedTheme)) {
+    savedTheme = "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+
+    if (themeSelect) {
+      themeSelect.value = theme;
+    }
+  }
+
+  applyTheme(savedTheme);
+
+  if (themeSelect) {
+    themeSelect.addEventListener("change", function () {
+      applyTheme(this.value);
+    });
+  }
 });
