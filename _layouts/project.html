@@ -45,29 +45,81 @@ layout: page
     {{ content }}
   </section>
 
+  
   <section class="project-toc" aria-labelledby="toc-title">
-    <div class="project-section-heading">
-      <div>
-        <p class="eyebrow">The story continues</p>
-        <h2 id="toc-title">Table of Contents</h2>
-      </div>
-      <span class="toc-count">{{ chapters.size }} chapters</span>
+
+  {% assign latest_chapter = chapters | last %}
+
+  <div class="project-section-heading">
+    <div>
+      <p class="eyebrow">The story continues</p>
+      <h2 id="toc-title">Table of Contents</h2>
     </div>
 
-    {% if chapters.size > 0 %}
-      <ol class="project-chapter-list">
-        {% for chapter in chapters %}
-          <li>
-            <a href="{{ chapter.url | relative_url }}">
-              <span>{{ chapter.title }}</span>
-              <span class="chapter-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ol>
-    {% else %}
-      <p class="empty-chapters">Chapters will be added here soon.</p>
-    {% endif %}
-  </section>
+    <span class="toc-count">{{ chapters.size }} chapters</span>
+  </div>
+
+  {% if chapters.size > 0 %}
+
+    <div class="toc-latest">
+      <div>
+        <p class="toc-latest-label">Pick up where the story is</p>
+        <p class="toc-latest-title">{{ latest_chapter.title }}</p>
+      </div>
+      <a href="{{ latest_chapter.url | relative_url }}">
+        Latest chapter →
+      </a>
+    </div>
+
+    <div class="toc-tools">
+      <label class="toc-search-label" for="toc-search">
+        Find a chapter
+      </label>
+
+      <input
+        type="search"
+        id="toc-search"
+        class="toc-search"
+        placeholder="Search by chapter number or title..."
+        autocomplete="off"
+      >
+
+      <p class="toc-results" id="toc-results" aria-live="polite">
+        Showing {{ chapters.size }} chapters
+      </p>
+    </div>
+
+    <ol class="project-chapter-list" id="project-chapter-list">
+      {% for chapter in chapters %}
+        <li data-toc-item>
+          <a href="{{ chapter.url | relative_url }}">
+            <span>{{ chapter.title }}</span>
+            <span class="chapter-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+
+    <nav class="toc-pagination" aria-label="Table of contents pages">
+      <button type="button" id="toc-prev" disabled>
+        ← Previous
+      </button>
+
+      <span id="toc-page-info" aria-live="polite">
+        Page 1
+      </span>
+
+      <button type="button" id="toc-next">
+        Next →
+      </button>
+    </nav>
+
+  {% else %}
+
+    <p class="empty-chapters">Chapters will be added here soon.</p>
+
+  {% endif %}
+
+</section>
 
 </div>
