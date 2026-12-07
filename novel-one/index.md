@@ -2,8 +2,8 @@
 layout: project
 permalink: /DILOANH/
 title: "Daughter-in-law of a Noble House"
-chinese_title: "侯门新妇 · 嫤语书年"
-author: "Hai Qing Na Tian Er (海青拿天鹅)"
+chinese_title: "侯门新妇 · 嫤语书年 (Hóu Mén Xīnfù · Jǐn Yǔ Shū Nián)"
+author: "海青拿天鹅 (Hai Qing Na Tian Er)"
 cover: "/assets/images/houmenxinfu.jpg"
 status: "Completed"
 status_class: "completed"
