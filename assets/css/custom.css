@@ -1584,7 +1584,7 @@ body,
   cursor: not-allowed;
 }
 
-#toc-page-info {
+.toc-page-info {
   white-space: nowrap;
   opacity: 0.75;
 }
