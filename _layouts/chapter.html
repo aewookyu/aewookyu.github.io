@@ -1,6 +1,19 @@
+
 ---
 layout: default
 ---
+
+<!-- READING PROGRESS -->
+<div
+  class="reading-progress"
+  role="progressbar"
+  aria-label="Chapter reading progress"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+>
+  <div class="reading-progress-fill"></div>
+</div>
 
 <header class="chapter-header">
   {% if page.novel_title %}
@@ -10,108 +23,74 @@ layout: default
       </a>
     </h2>
   {% endif %}
+
   <h1 class="chapter-title">{{ page.title }}</h1>
 </header>
 
-<!-- ⭐⭐⭐ CHAPTER SNIPPET (NEW SECTION) ⭐⭐⭐ -->
 {% if page.snippet %}
-<div class="chapter-snippet">
-  {{ page.snippet }}
-</div>
+  <div class="chapter-snippet">
+    {{ page.snippet }}
+  </div>
 {% endif %}
 
-<!-- 🔼 TOP CHAPTER NAVIGATION -->
-<div class="chapter-nav-top">
-
+<!-- TOP CHAPTER NAVIGATION -->
+<nav class="chapter-nav-top" aria-label="Chapter navigation">
   {% if page.previous %}
-    <a href="{{ page.previous.url | relative_url }}">←</a>
+    <a href="{{ page.previous.url | relative_url }}" aria-label="Previous chapter">←</a>
   {% endif %}
 
   <a href="{{ page.toc_url | relative_url }}">TOC</a>
 
   {% if page.next %}
-    <a href="{{ page.next.url | relative_url }}">→</a>
+    <a href="{{ page.next.url | relative_url }}" aria-label="Next chapter">→</a>
   {% endif %}
-
-</div>
+</nav>
 
 <article class="chapter-content">
   {{ content }}
 </article>
 
-<!-- FONT SIZE BUTTONS -->
-<div class="font-controls">
-  <button id="decrease-font">A−</button>
-  <button id="increase-font">A+</button>
+<!-- FONT SIZE CONTROLS -->
+<div class="font-controls" role="group" aria-label="Reading font size">
+  <button id="decrease-font" type="button" aria-label="Decrease font size">A−</button>
+  <button id="increase-font" type="button" aria-label="Increase font size">A+</button>
 </div>
 
 <hr>
-<p style="text-align:center; margin-top:20px;">
-  Enjoyed the chapter? ☕  
-  <a href="https://ko-fi.com/aewookyu" target="_blank">
+
+<p class="chapter-support">
+  Enjoyed the chapter? ☕
+  <a href="https://ko-fi.com/aewookyu" target="_blank" rel="noopener noreferrer">
     Buy me a coffee
   </a>
 </p>
 
-<!-- ❤️ HEART BUTTON SECTION -->
-<!--<div class="chapter-hearts" style="text-align:center; margin:20px 0;">
-  <button id="heart-btn">♡</button>
-  <span id="heart-count">0</span>
-</div>
-
-<script>
-const heartBtn = document.getElementById('heart-btn');
-const heartCount = document.getElementById('heart-count');
-  
-const pageKey = '{{ page.url }}_likes';
-const likedKey = '{{ page.url }}_liked';
-
-// Get stored values
-let count = localStorage.getItem(pageKey) || 0;
-let liked = localStorage.getItem(likedKey);
-
-// Display current count
-heartCount.textContent = count;
-
-// If already liked, show red heart
-if (liked) {
-  heartBtn.textContent = '❤️';
-}
-
-// Click event
-heartBtn.addEventListener('click', () => {
-
-  // If already liked, do nothing
-  if (localStorage.getItem(likedKey)) return;
-
-  count++;
-  localStorage.setItem(pageKey, count);
-  localStorage.setItem(likedKey, true);
-
-  heartCount.textContent = count;
-  heartBtn.textContent = '❤️';
-});
-</script>-->
-
 <hr>
 
-<div class="chapter-nav" style="text-align:center; margin-top:2em; font-size:1.1em;">
-
+<!-- BOTTOM CHAPTER NAVIGATION -->
+<nav class="chapter-nav chapter-nav-bottom" aria-label="Chapter navigation">
   {% if page.previous %}
-    <a href="{{ page.previous.url | relative_url }}">← Previous</a> |
+    <a href="{{ page.previous.url | relative_url }}">← Previous</a>
   {% endif %}
 
-  <a href="{{ page.toc_url | relative_url }}">TOC</a>
+  <a href="{{ page.toc_url | relative_url }}">Table of Contents</a>
 
   {% if page.next %}
-  | <a href="{{ page.next.url | relative_url }}">Next →</a>
+    <a href="{{ page.next.url | relative_url }}">Next →</a>
   {% endif %}
+</nav>
 
-</div>
-
-<!-- LOAD FONT SIZE JS ONLY ON CHAPTER PAGES -->
+<!-- CHAPTER SCRIPTS -->
 <script src="{{ '/assets/js/font-size.js' | relative_url }}"></script>
-
-<button id="scroll-toggle" class="scroll-btn">↓</button>
-
 <script src="{{ '/assets/js/scroll-toggle.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/reading-progress.js' | relative_url }}"></script>
+
+<button
+  id="scroll-toggle"
+  class="scroll-btn"
+  type="button"
+  aria-label="Scroll to chapter bottom"
+  data-direction="down"
+>
+  ↓
+</button>
