@@ -1,0 +1,73 @@
+---
+layout: page
+---
+
+{% assign chapters = site[page.chapter_collection] | sort: "order" %}
+
+<div class="project-page">
+
+  <header class="project-hero">
+    <div class="project-cover-wrap">
+      <img
+        class="project-cover"
+        src="{{ page.cover | relative_url }}"
+        alt="{{ page.title }} cover"
+      >
+    </div>
+
+    <div class="project-info">
+      <p class="eyebrow">Translation Project</p>
+
+      <h1 class="project-title">{{ page.title }}</h1>
+
+      <p class="project-chinese-title">{{ page.chinese_title }}</p>
+
+      <p class="project-author">
+        {{ page.author }}
+      </p>
+
+      <span class="project-status {{ page.status_class }}">
+        {{ page.status }}
+      </span>
+
+      <p class="project-chapter-count">
+        {% if chapters.size == 1 %}
+          1 chapter
+        {% else %}
+          {{ chapters.size }} chapters
+        {% endif %}
+      </p>
+    </div>
+  </header>
+
+  <section class="project-synopsis" aria-labelledby="synopsis-title">
+    <h2 id="synopsis-title">Synopsis</h2>
+    {{ content }}
+  </section>
+
+  <section class="project-toc" aria-labelledby="toc-title">
+    <div class="project-section-heading">
+      <div>
+        <p class="eyebrow">The story continues</p>
+        <h2 id="toc-title">Table of Contents</h2>
+      </div>
+      <span class="toc-count">{{ chapters.size }} chapters</span>
+    </div>
+
+    {% if chapters.size > 0 %}
+      <ol class="project-chapter-list">
+        {% for chapter in chapters %}
+          <li>
+            <a href="{{ chapter.url | relative_url }}">
+              <span>{{ chapter.title }}</span>
+              <span class="chapter-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-chapters">Chapters will be added here soon.</p>
+    {% endif %}
+  </section>
+
+</div>
