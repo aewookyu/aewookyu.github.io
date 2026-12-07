@@ -89,6 +89,20 @@ layout: page
       </p>
     </div>
 
+    <nav class="toc-pagination" aria-label="Table of contents pages">
+      <button type="button" id="toc-prev" disabled>
+        ← Previous
+      </button>
+
+      <span id="toc-page-info" aria-live="polite">
+        Page 1
+      </span>
+
+      <button type="button" id="toc-next">
+        Next →
+      </button>
+    </nav>
+
     <ol class="project-chapter-list" id="project-chapter-list">
       {% for chapter in chapters %}
         <li data-toc-item>
