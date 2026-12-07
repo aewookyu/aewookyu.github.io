@@ -1,9 +1,20 @@
 <header class="site-header">
   <div class="header-background">
-    <div class="wrapper">
-      <h1 class="site-title">
+    <div class="wrapper header-inner">
+      <p class="site-title">
         <a href="{{ '/' | relative_url }}">AEWOO Translation</a>
-      </h1>
+      </p>
+      <p class="site-tagline">A personal archive of Chinese fiction translations</p>
     </div>
   </div>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrapper site-nav-inner">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span class="nav-divider" aria-hidden="true">·</span>
+      <a href="{{ '/' | relative_url }}#projects">Projects</a>
+      <span class="nav-divider" aria-hidden="true">·</span>
+      <a href="{{ '/' | relative_url }}#about">About</a>
+    </div>
+  </nav>
 </header>
