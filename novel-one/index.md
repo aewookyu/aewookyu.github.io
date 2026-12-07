@@ -1,16 +1,14 @@
 ---
-layout: page
+layout: project
 permalink: /DILOANH/
+title: "Daughter-in-law of a Noble House"
+chinese_title: "侯门新妇 · 嫤语书年"
+author: "Hai Qing Na Tian Er (海青拿天鹅)"
+cover: "/assets/images/houmenxinfu.jpg"
+status: "Completed"
+status_class: "completed"
+chapter_collection: "novel-one"
 ---
-<div class="novel-title">
-  <h1>Daughter-in-law of a Noble House</h1>
-  <p class="chinese-title">侯门新妇 · 嫤语书年</p>
-  <p class="novel-author"><em>Hai Qing Na Tian Er (海青拿天鹅)</em></p>
-</div>
-
-<img src="{{ '/assets/images/houmenxinfu.jpg' | relative_url }}" class="novel-cover">
-
-## Synopsis
 
 There was chaos throughout all under Heaven, while warlords vied for supremacy.
 
@@ -27,17 +25,3 @@ The eyes of the fourteen-year-old Wei Tan, who had joined the Imperial Guards, c
 Ten years later, the affairs of the world were ever-changing. In the end, after many twists and turns, she actually became his Furen.
 
 **Disclaimer:** Synopsis sourced from Novel Updates.
-
----
-
-## Table of Contents
-<ul>
-{% assign chapters = site.novel-one | sort: "order" %}
-{% for chapter in chapters %}
-  <li>
-    <a href="{{ chapter.url | relative_url }}">
-      {{ chapter.title }}
-    </a>
-  </li>
-{% endfor %}
-</ul>
