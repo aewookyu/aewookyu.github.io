@@ -2,17 +2,18 @@ document.addEventListener("DOMContentLoaded", function () {
   const chapterList = document.getElementById("project-chapter-list");
   const searchInput = document.getElementById("toc-search");
   const resultsText = document.getElementById("toc-results");
-  const previousButton = document.getElementById("toc-prev");
-  const nextButton = document.getElementById("toc-next");
-  const pageInfo = document.getElementById("toc-page-info");
+
+  const previousButtons = document.querySelectorAll(".toc-prev");
+  const nextButtons = document.querySelectorAll(".toc-next");
+  const pageInfos = document.querySelectorAll(".toc-page-info");
 
   if (
     !chapterList ||
     !searchInput ||
     !resultsText ||
-    !previousButton ||
-    !nextButton ||
-    !pageInfo
+    !previousButtons.length ||
+    !nextButtons.length ||
+    !pageInfos.length
   ) {
     return;
   }
@@ -22,11 +23,13 @@ document.addEventListener("DOMContentLoaded", function () {
   );
 
   const chaptersPerPage = 30;
+
   let currentPage = 1;
   let filteredChapters = chapters;
 
   function renderTOC() {
     const totalChapters = filteredChapters.length;
+
     const totalPages = Math.max(
       1,
       Math.ceil(totalChapters / chaptersPerPage)
@@ -41,10 +44,12 @@ document.addEventListener("DOMContentLoaded", function () {
       filteredChapters.slice(startIndex, endIndex)
     );
 
+    // Show and hide chapters
     chapters.forEach(function (chapter) {
       chapter.hidden = !visibleChapters.has(chapter);
     });
 
+    // Update search results counter
     if (totalChapters === 0) {
       resultsText.textContent = "No chapters found.";
     } else {
@@ -55,12 +60,22 @@ document.addEventListener("DOMContentLoaded", function () {
         `Showing ${firstResult}–${lastResult} of ${totalChapters} chapters`;
     }
 
-    pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+    // Synchronise BOTH pagination bars
+    pageInfos.forEach(function (pageInfo) {
+      pageInfo.textContent =
+        `Page ${currentPage} of ${totalPages}`;
+    });
 
-    previousButton.disabled = currentPage <= 1;
-    nextButton.disabled = currentPage >= totalPages;
+    previousButtons.forEach(function (button) {
+      button.disabled = currentPage <= 1;
+    });
+
+    nextButtons.forEach(function (button) {
+      button.disabled = currentPage >= totalPages;
+    });
   }
 
+  // Chapter search
   searchInput.addEventListener("input", function () {
     const query = this.value.trim().toLowerCase();
 
@@ -72,23 +87,30 @@ document.addEventListener("DOMContentLoaded", function () {
     renderTOC();
   });
 
-  previousButton.addEventListener("click", function () {
-    if (currentPage > 1) {
-      currentPage--;
-      renderTOC();
-    }
+  // Previous buttons (top and bottom)
+  previousButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (currentPage > 1) {
+        currentPage--;
+        renderTOC();
+      }
+    });
   });
 
-  nextButton.addEventListener("click", function () {
-    const totalPages = Math.ceil(
-      filteredChapters.length / chaptersPerPage
-    );
+  // Next buttons (top and bottom)
+  nextButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const totalPages = Math.ceil(
+        filteredChapters.length / chaptersPerPage
+      );
 
-    if (currentPage < totalPages) {
-      currentPage++;
-      renderTOC();
-    }
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderTOC();
+      }
+    });
   });
 
+  // Initial render
   renderTOC();
 });
