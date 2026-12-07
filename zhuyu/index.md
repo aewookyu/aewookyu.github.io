@@ -1,16 +1,14 @@
 ---
-layout: page
+layout: project
 permalink: /POJ/
+title: "Pursuit of Jade"
+chinese_title: "Zhú Yù (逐玉)"
+author: "Tuanzi Laixi (团子来袭)"
+cover: "/assets/images/zhuyu.jpg"
+status: "Ongoing"
+status_class: "ongoing"
+chapter_collection: "zhuyu"
 ---
-<div class="novel-title">
-  <h1>Pursuit of Jade</h1>
-  <p class="chinese-title">Zhú Yù (逐玉)</p>
-  <p class="novel-author"><em>Tuanzi Laixi (团子来袭)</em></p>
-</div>
-
-<img src="{{ '/assets/images/zhuyu.jpg' | relative_url }}" class="novel-cover">
-
-## Synopsis
 
 Her parents had passed away, her childhood sweetheart called off their engagement, and her relatives were circling like vultures to seize her family inheritance. For the sake of her five-year-old younger sister, Fan Changyu decided to take in a live-in husband.
 
@@ -29,16 +27,4 @@ The man half-lidded his eyes and coughed up a mouthful of blood: "You wanted to 
 Fan Changyu sobbed, "No more divorce, no more!"
 
 
----
-
-## Table of Contents
-<ul>
-{% assign chapters = site.zhuyu | sort: "order" %}
-{% for chapter in chapters %}
-  <li>
-    <a href="{{ chapter.url | relative_url }}">
-      {{ chapter.title }}
-    </a>
-  </li>
-{% endfor %}
 </ul>
