@@ -1325,3 +1325,211 @@ body,
     transition: none;
   }
 }
+
+/* =========================================
+   PHASE 3 — PROJECT LANDING PAGES
+   ========================================= */
+
+.project-page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Project introduction */
+
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-cover-wrap {
+  text-align: center;
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 3px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.14);
+}
+
+.project-info .eyebrow {
+  margin-bottom: 0.7rem;
+}
+
+.project-title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.25;
+}
+
+.project-chinese-title {
+  margin-bottom: 0.5rem;
+  color: var(--secondary-text-color, var(--text-color));
+  font-size: 1rem;
+}
+
+.project-author {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.project-status {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.project-status.completed {
+  color: var(--text-color);
+}
+
+.project-status.ongoing {
+  color: var(--link-color);
+  border-color: var(--link-color);
+}
+
+.project-chapter-count {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Synopsis */
+
+.project-synopsis {
+  max-width: 760px;
+  margin: 2.5rem auto;
+  line-height: 1.85;
+}
+
+.project-synopsis h2,
+.project-toc h2 {
+  margin-bottom: 1.2rem;
+  font-size: 1.5rem;
+}
+
+.project-synopsis p {
+  margin-bottom: 1.1em;
+}
+
+/* Table of contents */
+
+.project-toc {
+  margin: 3rem 0 2rem;
+}
+
+.project-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.project-section-heading .eyebrow {
+  margin-bottom: 0.4rem;
+}
+
+.project-section-heading h2 {
+  margin-bottom: 0;
+}
+
+.toc-count {
+  padding-bottom: 0.2rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.project-chapter-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-chapter-list li {
+  margin: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.project-chapter-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.4rem;
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.2s ease, padding 0.2s ease;
+}
+
+.project-chapter-list a:hover {
+  padding-left: 0.8rem;
+  color: var(--link-color);
+}
+
+.chapter-arrow {
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.empty-chapters {
+  padding: 1.2rem;
+  border: 1px dashed var(--border-color);
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .project-hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0 2rem;
+    text-align: center;
+  }
+
+  .project-cover {
+    max-width: 170px;
+  }
+
+  .project-title {
+    font-size: 1.7rem;
+  }
+
+  .project-synopsis {
+    margin: 2rem auto;
+  }
+
+  .project-section-heading {
+    align-items: start;
+  }
+
+  .project-chapter-list a {
+    padding: 0.8rem 0.2rem;
+    font-size: 0.92rem;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-chapter-list a {
+    transition: none;
+  }
+}
