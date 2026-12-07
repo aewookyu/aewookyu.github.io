@@ -1533,3 +1533,150 @@ body,
     transition: none;
   }
 }
+
+/* =========================================
+   PHASE 3.2 — SEARCHABLE TABLE OF CONTENTS
+   ========================================= */
+
+/* Latest chapter shortcut */
+
+.toc-latest {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--link-color);
+}
+
+.toc-latest-label {
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.toc-latest-title {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.toc-latest > a {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+/* Search */
+
+.toc-tools {
+  margin-bottom: 1rem;
+}
+
+.toc-search-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.toc-search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.toc-search:focus {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+.toc-results {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Chapter list */
+
+.project-chapter-list [hidden] {
+  display: none !important;
+}
+
+/* Pagination */
+
+.toc-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.toc-pagination button {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--nav-bg);
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.toc-pagination button:hover:not(:disabled) {
+  border-color: var(--link-color);
+}
+
+.toc-pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#toc-page-info {
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .toc-latest {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.9rem;
+  }
+
+  .toc-latest > a {
+    font-size: 0.82rem;
+  }
+
+  .toc-pagination {
+    gap: 0.7rem;
+  }
+
+  .toc-pagination button {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-pagination button {
+    transition: none;
+  }
+}
