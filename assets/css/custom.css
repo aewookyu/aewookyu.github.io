@@ -1139,3 +1139,189 @@ body,
   }
 
 }
+
+/* =========================================
+   PHASE 2 — CHAPTER READING EXPERIENCE
+   ========================================= */
+
+/* Reading progress bar */
+.reading-progress {
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--border-color);
+}
+
+.reading-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--link-color);
+  transition: width 0.1s linear;
+}
+
+/* Chapter heading */
+.chapter-header {
+  max-width: 760px;
+  margin: 1.5rem auto 1.8rem;
+  padding: 0 15px;
+  text-align: center;
+}
+
+.chapter-header .novel-title {
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.13em;
+}
+
+.chapter-title {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  line-height: 1.3;
+}
+
+/* Chapter snippet */
+.chapter-snippet {
+  max-width: 680px;
+  margin: 1.5rem auto 2rem;
+  padding: 1rem 1.4rem;
+  border-left: 2px solid var(--snippet-border);
+  border-right: 2px solid var(--snippet-border);
+  border-radius: 0;
+}
+
+/* Reading area */
+.chapter-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 18px;
+  font-size: var(--base-font-size);
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+.chapter-content p {
+  margin-bottom: 1.2em;
+}
+
+/* Top navigation */
+.chapter-nav-top {
+  margin: 1.5rem 0 2rem;
+  gap: 1rem;
+  opacity: 1;
+}
+
+.chapter-nav-top a {
+  min-width: 42px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: var(--nav-bg);
+  color: var(--text-color);
+  text-align: center;
+}
+
+/* Bottom navigation */
+.chapter-nav-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 2rem auto;
+  font-size: 0.9rem;
+}
+
+.chapter-nav-bottom a {
+  padding: 0.45rem 0.8rem;
+}
+
+/* Ko-fi paragraph */
+.chapter-support {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+/* Font controls */
+.font-controls button {
+  min-width: 42px;
+  min-height: 38px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.font-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Mobile reading refinements */
+@media (max-width: 600px) {
+
+  .chapter-header {
+    margin: 1.2rem auto 1.4rem;
+    padding: 0 12px;
+  }
+
+  .chapter-header .novel-title {
+    margin-bottom: 0.8rem;
+    font-size: 0.72rem;
+  }
+
+  .chapter-title {
+    font-size: 1.65rem;
+  }
+
+  .chapter-snippet {
+    margin: 1.2rem 8px 1.5rem;
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .chapter-content {
+    padding: 0 12px;
+    line-height: 1.85;
+  }
+
+  .chapter-content p {
+    margin-bottom: 1.15em;
+  }
+
+  .chapter-nav-top {
+    margin: 1.2rem 0 1.8rem;
+    gap: 0.8rem;
+  }
+
+  .chapter-nav-bottom {
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .chapter-nav-bottom a {
+    padding: 0.4rem 0.65rem;
+  }
+
+  .font-controls {
+    right: 12px;
+    bottom: 84px;
+    gap: 5px;
+  }
+
+  .font-controls button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px 8px;
+  }
+
+  .scroll-btn {
+    right: 12px;
+    bottom: 25px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress-fill {
+    transition: none;
+  }
+}
